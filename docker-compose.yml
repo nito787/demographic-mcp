@@ -5,6 +5,7 @@ services:
     build: .
     ports:
       - "8000:8000"
+    command: uvicorn demographic_server:app --host 0.0.0.0 --port 8000
     environment:
       - SMTP_HOST=${SMTP_HOST}
       - SMTP_PORT=${SMTP_PORT}
