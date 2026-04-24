@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  demographic-server:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - SMTP_HOST=${SMTP_HOST}
+      - SMTP_PORT=${SMTP_PORT}
+      - SMTP_USER=${SMTP_USER}
+      - SMTP_PASSWORD=${SMTP_PASSWORD}
+      - EMAIL_TO=${EMAIL_TO}
+    volumes:
+      - ./demographics.db:/app/demographics.db
+      - ./demographic_server.log:/app/demographic_server.log
+    restart: unless-stopped
